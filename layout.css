@@ -112,20 +112,31 @@ body, .afternoon-spread, .carleton-spread {
 .controls nav {flex-wrap:wrap}
 
 /* Retitle the lettering printed into the reused windshield illustration. */
-.road { container-type: inline-size; }
 .road-lettering {
   position: absolute;
-  top: 10%; left: 0; width: 43%; height: 37%;
+  z-index: 1;
+  isolation: isolate;
+  inset: 10% auto auto 0;
+  width: 43%;
+  min-height: 37%;
   display: block;
-  padding: 4.9% 0 0 4%;
-  background: #f9efde url(art/paper.png) center / 540px;
+  padding: clamp(8px, 3cqh, 42px) 0 10px 4%;
   color: #302b24;
-  font: 5.7cqw/1 Georgia, serif;
+  font: min(5.7cqw, 13cqh)/.98 Georgia, serif;
   pointer-events: none;
-  mask-image: linear-gradient(to right, black 83%, transparent),
-              linear-gradient(to bottom, transparent, black 13% 86%, transparent);
+}
+.road-lettering::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -10% 0 -5%;
+  background: #f9efde url(art/paper.png) center / 540px;
+  mask-image: linear-gradient(to right, black 81%, transparent),
+              linear-gradient(to bottom, transparent, black 12% 85%, transparent);
   mask-composite: intersect;
 }
+.road { container-type: size; }
+.road #intro-play { z-index: 2; }
 
 .paper-insert { margin:1em 0; padding:.8em 1em; background:#f5e5c7 url(art/paper.png) center / 460px; color:#443a30; box-shadow:1px 3px 8px #54453426; line-height:1.45; }
 .paper-insert summary, #receipt-tab { font:14px/1.4 "Courier New", monospace; cursor:pointer; }
