@@ -44,6 +44,7 @@ music.onclick = () => {
 };
 let chapter = 0, elapsed = 0, playing = false, target = null;
 let driving = false;
+let readingFrame = 0;
 let last = performance.now(), currentFile = '', revealed = false;
 const effects = mountPaperEffects({onBrush: () => playback(false,true), onUncover: uncover});
 function uncover() {
@@ -85,12 +86,37 @@ function renderClock() {
   get('progress').value = elapsed;
   get('clock').textContent = Math.floor(elapsed / 60) + ':' + String(Math.floor(elapsed % 60)).padStart(2,'0') + ' / 4:45';
 }
+function startReadingScroll() {
+  cancelAnimationFrame(readingFrame);
+  if (!playing || reduced.matches) return;
+  const pane = readingPanes[chapter];
+  let startTime = performance.now();
+  let startTop = pane.scrollTop;
+  let endTop = pane.scrollHeight - pane.clientHeight;
+  // Keep the last lines on screen briefly before the next chapter.
+  const endTime = startTime + Math.max(0, starts[chapter + 1] - elapsed - 1.5) * 1000;
+  function advance(now) {
+    if (!playing || reduced.matches) return;
+    const bottom = pane.scrollHeight - pane.clientHeight;
+    if (bottom !== endTop) {
+      // The snow reveal or a resize can change the reading area's length.
+      startTop = pane.scrollTop;
+      startTime = now;
+      endTop = bottom;
+    }
+    const progress = Math.min(1, Math.max(0, (now - startTime) / Math.max(1, endTime - startTime)));
+    pane.scrollTop = startTop + (endTop - startTop) * progress;
+    readingFrame = requestAnimationFrame(advance);
+  }
+  readingFrame = requestAnimationFrame(advance);
+}
 function playback(value, keepDrive = false) {
   driving = value || (keepDrive && driving);
   playing = value; last = performance.now();
   renderTransport();
   syncDrive();
   syncMusic();
+  startReadingScroll();
 }
 function select(i) {
   chapter = i;
@@ -106,6 +132,7 @@ function go(i, manual = true) {
   if (manual) playback(false,true);
   target = i; elapsed = starts[i]; select(i); renderClock();
   readingPanes[i].scrollTop = 0;
+  startReadingScroll();
   roll.scrollTo({left:i * roll.clientWidth, behavior:reduced.matches ? 'instant' : 'smooth'});
 }
 function onScroll() {
@@ -123,6 +150,12 @@ buttons.forEach((button,i) => button.onclick = () => go(i));
 get('prev').onclick = () => go(chapter - 1);
 get('next').onclick = () => go(chapter + 1);
 roll.onkeydown = e => {
+  if (e.target.closest('.reading-pane') &&
+      ['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key) &&
+      !e.target.closest('button, summary, a')) {
+    if (playing) playback(false,true);
+    return;
+  }
   if (e.target !== roll) return;
   if (['ArrowLeft','ArrowRight'].includes(e.key)) {e.preventDefault();go(chapter + (e.key === 'ArrowRight' ? 1 : -1));}
 };
