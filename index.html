@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Somewhere to Go · A reading week diary</title>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="layout.css">
+  <script defer src="vendor/p5.min.js"></script><script defer src="effects.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <header><span class="wordmark">Somewhere to Go</span><span class="edition">A reading week diary</span><div class="transport" role="group" aria-label="Journey playback">
+      <button id="play" type="button">Play</button>
+      <button id="pause" type="button">Pause</button>
+      <button id="replay" type="button" aria-label="Replay from the beginning">Replay</button>
+      <button id="music" type="button" aria-pressed="false">Music</button>
+    </div></header>
+  <main id="roll" aria-label="A journey through seven diary pages" tabindex="0">
+    <section aria-labelledby="intro-title">
+      <figure class="road"><img src="art/01-road.png" alt="A view through the windshield on the road to Ottawa."><span class="road-lettering" aria-hidden="true">Somewhere<br>to Go</span><video id="intro-film" class="windshield" muted playsinline loop preload="metadata" src="media/waythere.mp4" aria-label="Time-lapse from the Greater Toronto Area to Ottawa"></video><div class="intro-dash" aria-hidden="true"></div><button id="intro-play" type="button">Play opening video</button></figure>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="intro-title"><article><div><small>Reading week · Departure</small><h1 id="intro-title">Leaving the GTA</h1></div><div><p>I drove out of the Greater Toronto Area on my own during reading week. I was going back to Ottawa, where I’d gone to high school and spent three years living with Angie and her family. This time I could get in the car and decide for myself where I wanted to stop. One of the places I wanted to see was a parking lot. Try explaining that to somebody who’s just asked what you’re going to do with your week off.</p><p>I kept the camera running for stretches of the drive. In the time-lapse, the kilometres go by in seconds. Sitting behind the wheel took considerably longer. I had time to think about which places I could still picture and which ones I might drive straight past.</p><p>There was the school, the apartment, the park where I used to go after class. There was also somebody I could actually call. I was going to Angie’s for dinner.</p></div></article></div>
+    </section>
+    <section aria-labelledby="arrival-title">
+      <figure class="road"><img src="art/01-road.png" alt="From the driver’s seat, a road sign points toward Ottawa."><span class="road-lettering" aria-hidden="true">Somewhere<br>to Go</span><video class="scene-film windshield" muted playsinline loop preload="none" aria-label="Driving through downtown Ottawa"></video><div id="dash" class="layer" aria-hidden="true"></div></figure>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="arrival-title"><article><div><small>Reading week</small><h2 id="arrival-title">Just off the Highway</h2></div><div><p>The first time I came to Ottawa, even the supermarket felt enormous. I could look down an aisle and see all that food and still get stuck on the prospect of asking somebody where something was. My English made a small errand feel like a pretty big undertaking. Back in my room I could close the door. Inside my own head I could say exactly what I meant. For a while those were the two places I felt belonged to me.</p><p>This time I’d barely come off the highway when a stretch of street looked familiar. I knew where I was. It happened so early in the drive that I hadn’t really got round to feeling nostalgic yet.</p><p>Ottawa felt smaller. That was the first thing that came to mind. It’s funny to remember how much space that supermarket used to take up in my mind. Now I could drive through town looking for one particular apartment, or a park I remembered from an ordinary afternoon after school.</p></div></article></div>
+    </section>
+    <section aria-labelledby="afternoon-title">
+      <div class="afternoon-spread">
+        <figure class="afternoon-film">
+          <video class="scene-film" data-scene-src="media/smoking.mp4" poster="art/after-school-library.jpg" muted playsinline loop preload="none" aria-label="Stopping for a cigarette outside Carleton University library during reading week"></video>
+          <figcaption>Outside Carleton library · Reading week</figcaption>
+        </figure>
+      </div>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="afternoon-title"><article class="afternoon-entry">
+          <small>High school · Ottawa</small>
+          <h2 id="afternoon-title">After Three</h2><p>School let out at three. Back in China I was used to staying at school much later, and the habit came to Canada with me. Three o’clock felt like somebody had handed me several extra hours without telling me what I was supposed to do with them. I could have gone home. Most days I found a way to put that off.</p><p>First I’d stay in the school library until four. Then I’d make my way to a café, order one coffee and spread my homework out on the table. By the time I put my books away it was usually eight or nine. I could make one cup of coffee last a surprisingly long time that way.</p><p>I liked Angie and her family. What I found hard was walking through the door so early and having the rest of the day ahead of me. At the café I could open my books and pick up where I’d left off. For a few hours my afternoon felt the way an afternoon used to feel.</p><details class="paper-insert" id="timetable">
+            <summary>3 PM · Pull open my timetable →</summary>
+            <div class="folded-hours"><span>3 PM<br>School lets out</span><span>4 PM<br>Library to café</span><span>8–9 PM<br>Pack up</span></div>
+            <p>In a Canadian interview study, a 16-year-old student from China wanted to visit the library after school. Her mother expected her to come straight home. For her, the question was who got to decide where she went after the bell.</p>
+            <a href="https://doi.org/10.1177/21582440221085005" target="_blank" rel="noopener">Jing, Peng &amp; Dai · 2022 interview study ↗</a>
+          </details></article></div>
+    </section>
+    <section aria-labelledby="carleton-title">
+      <div class="carleton-spread">
+        <div class="path-plate">
+          <div class="path-drawing" aria-hidden="true"></div>
+          <div class="path-live">
+            <video class="scene-film" muted playsinline loop preload="none" poster="art/after-three-drive.jpg" aria-label="My reading week walk to the library at Carleton University"></video>
+          </div>
+        </div>
+      </div>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="carleton-title"><article class="carleton-entry">
+          <small>Reading week · Carleton University</small>
+          <h2 id="carleton-title">The Way to the Library</h2><p>The library in those after-school afternoons was the one at my high school. The path in this footage leads somewhere else. This is Carleton University, filmed during reading week when I went back to Ottawa. I used to come to this library to do homework too. Of all the things I could have filmed on campus, I wanted the walk there.</p><p>You can see the line painted on the pavement bend ahead of me. The railing runs along the wall on the right. If I had just taken a picture of the library entrance, I would have left out the bit I knew best. Even watching the footage now, my eye goes to the bend before the camera gets to it.</p><p>I went all the way to the library and stopped outside for a cigarette. It was a strange little pleasure to have made that familiar trip with no homework waiting at the other end. This time the walk itself was what I’d come for.</p><button data-film="smoking.mp4">Outside the library</button></article></div>
+    </section>
+    <section aria-labelledby="winter-title">
+      <figure class="film-spread winter">
+        <video class="scene-film" muted playsinline loop preload="none" poster="art/winter-drive.jpg" aria-label="Driving through Ottawa on my return visit"></video>
+        <div class="winter-paper"><img src="art/winter-tables-wide.png" alt="An illustrated memory of two tables in a snowy public library parking lot."><div id="snow" aria-hidden="true"></div>
+        <button id="receipt-tab" hidden aria-expanded="false" aria-controls="receipt">Flip the receipt ↷</button></div></figure>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="winter-title"><article><div><small>Winter 2019 · Drawn from memory</small><h2 id="winter-title">Two Little Tables</h2></div><div><p>In the winter of 2019 I was still growing and I was hungry all the time. What I really wanted was Chinese food, so I ate out or brought takeout back to my homestay. Eventually the pile of empty containers got big enough that Angie asked me to stop bringing them home. I still wanted my dinner. I started looking for somewhere nearby where I could sit down and eat it.</p><button id="clear">Brush the snow aside</button><aside id="receipt" class="paper-insert receipt" hidden tabindex="-1"><small>On the back of the receipt</small>
+          <p>In Halifax, 15 international university students photographed their everyday experiences with food. In group discussions, familiar meals came up as a source of comfort and a way to keep their cultural identity present in daily life.</p>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/24897019/" target="_blank" rel="noopener">Amos &amp; Lordly · 2014 photo study ↗</a>
+          <button id="receipt-fold">Turn back</button></aside><p id="lunch" hidden>There were two little tables in the parking lot of the public library near home. Before I could put my food down, I had to sweep the snow off one of them. That became part of getting dinner. Pick up the food, walk over to the library, clear a spot, eat.</p><p>I don’t have a shot of those tables, so this page is drawn from memory. Written down, the whole business sounds a little sadder than I remember it. I’d figured out where I could get the food I wanted and where I could eat it in peace. I was quite pleased with myself.</p></div></article></div>
+    </section>
+    <section aria-labelledby="dinner-title">
+      <figure class="film-spread dinner">
+        <video class="scene-film" muted playsinline loop preload="none" aria-label="Ottawa from my car on the return visit"></video>
+        <img src="art/04-dinner.png" alt="Angie and I pass a dish across the dinner table."><button id="tab" aria-expanded="false" aria-controls="angie">Peel the note <span aria-hidden="true">↘</span></button><aside id="angie" hidden><small>From our conversation</small><p>Angie told me she’d hosted more than 35 students. Three or four stayed for three years, like I did. Two of us still keep in touch.</p><details id="community-study" class="paper-insert"><summary>On the reverse · Community ties</summary>
+          <p>In British Columbia’s 2023 adolescent health survey, 55% of international students who had a caring adult in their community felt quite or very connected to that community. Among students without that support, 34% felt that degree of connection.</p>
+          <a href="https://www.mcs.bc.ca/pdf/2023_bc_ahs_factsheet_international_students.pdf#page=6" target="_blank" rel="noopener">McCreary Centre Society · BC survey, p. 6 ↗</a></details><button id="fold">Fold away</button></aside></figure>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="dinner-title"><article><div><small>Back at Angie’s</small><h2 id="dinner-title">Dinner with Angie</h2></div><div><p>By the time I went to Angie’s for dinner, I’d been back to my high school, my old apartment and the park where I used to go after class. At each of those places I’d been doing the remembering on my own. At dinner I finally got to sit across from somebody who’d actually been there. I remember being a teenager at that table. Angie remembers opening her house to one more teenager.</p><p>Over dinner she told me she’d hosted more than thirty-five international students. Only three or four of us had stayed with her for three years. Two of us still keep in touch, and she hears from the other student about once a year. Until that conversation, I’d had very little sense of where my three years fitted into the much longer time she’d spent doing this.</p><p>I got to go back and ask what those years looked like from her side of the table. I’m glad we still talk. I’m especially glad that this time we got to do it over dinner.</p><button data-film="video_20261028_223742.mp4">My old street at night</button></div></article></div>
+    </section>
+    <section aria-labelledby="return-title">
+      <figure class="road ending"><img src="art/01-road.png" alt=""><span class="road-lettering" aria-hidden="true">Somewhere<br>to Go</span><video class="scene-film windshield" muted playsinline loop preload="none" aria-label="Time-lapse of the drive home from Ottawa"></video><div class="intro-dash" aria-hidden="true"></div></figure>
+      <div class="reading-pane" role="region" tabindex="0" aria-labelledby="return-title"><article class="closing-copy"><h2 id="return-title">The Road Back</h2><p>If you’d asked me in high school how I was settling in, I doubt I’d have mentioned the parking lot. I’d probably have wondered why you wanted to hear about dinner. I was hungry, I wanted Chinese food, and I knew where there was a table. Years later, with a whole reading week and a car to myself, that was one of the places I wanted to find again.</p><p>I think about the room I used to go back to at Angie’s. At first I could shut that door and feel like I had a little piece of Ottawa to myself. Somewhere along the way I’d started to feel that way at a café table too. Apparently I could even feel it sitting outside in the snow with my takeout on a table I’d just cleared.</p><p>On the drive home I kept coming back to that first minute off the highway. I’d set out hoping to see what I remembered of Ottawa. Before I’d even reached the first place on my list, I knew where I was.</p><p class="music-credit">Music: <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100485">“Memory Lane” by Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></article></div>
+    </section>
+  </main>
+  <footer><div class="cockpit" aria-label="Driver’s view"><video id="drive" muted playsinline loop preload="metadata" aria-label="Driving footage from this part of the journey"></video><img src="art/dashboard.png" alt=""></div><div class="controls"><nav aria-label="Chapters"><button>Intro</button><button>Arrival</button><button>After three</button><button>Carleton</button><button>Winter</button><button>Dinner</button><button>Return</button></nav><progress id="progress" max="285" value="0" aria-label="Journey progress"></progress></div><div class="paging"><button id="prev" aria-label="Previous scene">←</button><span id="clock">0:00 / 4:45</span><button id="next" aria-label="Next scene">→</button></div></footer>
+  <audio id="soundtrack" src="media/memory-lane.mp3" loop preload="none"></audio>
+  <dialog aria-labelledby="filmTitle"><button id="dismiss">Close ×</button><h2 id="filmTitle"></h2><video id="film" playsinline controls></video></dialog>
+</body></html>
