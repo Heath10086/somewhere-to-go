@@ -3,10 +3,22 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Somewhere to Go · A reading week diary</title>
-  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="layout.css">
-  <script defer src="vendor/p5.min.js"></script><script defer src="effects.js"></script><script defer src="app.js"></script>
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="layout.css?v=diary-opening">
+  <script defer src="vendor/p5.min.js"></script><script defer src="effects.js?v=diary-opening"></script><script defer src="app.js?v=diary-opening"></script>
 </head>
 <body>
+  <div id="opening" class="opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" hidden>
+    <div class="opening-book">
+      <div class="opening-cover">
+        <div class="opening-front">
+          <small>A reading week diary</small>
+          <h1 id="opening-title">Somewhere<br>to Go</h1>
+          <button id="open-diary" type="button">Open the diary <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="opening-back" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
   <header><span class="wordmark">Somewhere to Go</span><span class="edition">A reading week diary</span><div class="transport" role="group" aria-label="Journey playback">
       <button id="play" type="button">Play</button>
       <button id="pause" type="button">Pause</button>
@@ -76,5 +88,5 @@
   </main>
   <footer><div class="cockpit" aria-label="Driver’s view"><video id="drive" muted playsinline loop preload="metadata" aria-label="Driving footage from this part of the journey"></video><img src="art/dashboard.png" alt=""></div><div class="controls"><nav aria-label="Chapters"><button>Intro</button><button>Arrival</button><button>After three</button><button>Carleton</button><button>Winter</button><button>Dinner</button><button>Return</button></nav><progress id="progress" max="285" value="0" aria-label="Journey progress"></progress></div><div class="paging"><button id="prev" aria-label="Previous scene">←</button><span id="clock">0:00 / 4:45</span><button id="next" aria-label="Next scene">→</button></div></footer>
   <audio id="soundtrack" src="media/memory-lane.mp3" loop preload="none"></audio>
-  <dialog aria-labelledby="filmTitle"><button id="dismiss">Close ×</button><h2 id="filmTitle"></h2><video id="film" playsinline controls></video></dialog>
+  <dialog id="clip-dialog" aria-labelledby="filmTitle"><button id="dismiss">Close ×</button><h2 id="filmTitle"></h2><video id="film" playsinline controls></video></dialog>
 </body></html>

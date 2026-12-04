@@ -76,3 +76,23 @@ function mountPaperEffects({onBrush, onUncover}) {
   }, host);
   return effects;
 }
+
+function turnDiaryCover(opening, complete) {
+  if (!window.p5) { complete(); return; }
+  const cover = opening.querySelector('.opening-cover');
+  const started = performance.now();
+  new p5(sketch => {
+    sketch.setup = () => { sketch.noCanvas(); };
+    sketch.draw = () => {
+      const elapsed = performance.now() - started;
+      const turn = Math.min(elapsed / 850, 1);
+      const eased = turn * turn * (3 - 2 * turn);
+      cover.style.transform = 'rotateY(' + (-165 * eased) + 'deg)';
+      opening.style.opacity = String(1 - Math.min(Math.max((elapsed - 410) / 550, 0), 1));
+      if (elapsed >= 960) {
+        sketch.remove();
+        complete();
+      }
+    };
+  });
+}

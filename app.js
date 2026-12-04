@@ -16,7 +16,7 @@ sceneFilms.forEach(video => {
   video.onloadeddata = () => spread.classList.add('has-frame');
   video.onerror = () => spread.classList.remove('has-frame');
 });
-const dialog = document.querySelector('dialog');
+const dialog = get('clip-dialog');
 const soundtrack = get('soundtrack'), music = get('music');
 soundtrack.volume = .22;
 let musicEnabled = false;
@@ -208,7 +208,25 @@ document.querySelectorAll('[data-film]').forEach(button => {
 get('dismiss').onclick = () => dialog.close();
 dialog.onclose = () => {film.pause();film.removeAttribute('src');film.load();};
 document.addEventListener('visibilitychange', () => {if (document.hidden) playback(false);});
-select(0);playback(!reduced.matches && !document.hidden);
+select(0);
+const opening = get('opening'), openDiary = get('open-diary');
+const diarySurfaces = document.querySelectorAll('body > header, #roll, body > footer');
+diarySurfaces.forEach(surface => { surface.inert = true; });
+opening.hidden = false;
+openDiary.focus();
+openDiary.onclick = () => {
+  openDiary.disabled = true;
+  musicEnabled = true;
+  music.setAttribute('aria-pressed', 'true');
+  playback(true);
+  const revealDiary = () => {
+    opening.hidden = true;
+    diarySurfaces.forEach(surface => { surface.inert = false; });
+    get('pause').focus({preventScroll:true});
+  };
+  if (reduced.matches) revealDiary();
+  else turnDiaryCover(opening, revealDiary);
+};
 setInterval(() => {
   if (!playing) return;
   const now = performance.now(), before = elapsed - starts[chapter];
