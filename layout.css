@@ -255,3 +255,28 @@ body, .afternoon-spread, .carleton-spread {
   transform:rotateY(180deg);
   background:#f5e2bf url(art/paper.png) center / 540px;
 }
+
+.return-caption {
+  position:absolute;
+  z-index:1;
+  isolation:isolate;
+  left:4.4%;
+  top:51%;
+  margin:0;
+  padding:1.5cqh 0;
+  color:#302b24;
+  font: min(1.25cqw, 2.8cqh)/1.25 "Courier New",monospace;
+  letter-spacing:.05em;
+  pointer-events:none;
+}
+.return-caption::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-2cqh auto -2cqh -3cqw;
+  width:31cqw;
+  background:#f9efde url(art/paper.png) center / 540px;
+  mask-image:linear-gradient(to right,#000 80%,transparent),
+             linear-gradient(to bottom,transparent,#000 17% 84%,transparent);
+  mask-composite:intersect;
+}
